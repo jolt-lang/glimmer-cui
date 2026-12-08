@@ -24,7 +24,7 @@
 
  :tasks
  {:requires ([babashka.fs :as fs])
-  :init (do (def mac? (re-find #"(?i)mac" (System/getProperty "os.name")))
+  :init (do (def mac? (re-find (re-pattern "(?i)mac") (System/getProperty "os.name")))
             (def lib-file (if mac? "libcui.dylib" "libcui.so"))
             (def cui-commit "a8f71c0"))
   native {:doc "Clone CUI at the pinned commit, apply the wake patch, build native/libcui"
