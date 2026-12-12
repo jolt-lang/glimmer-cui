@@ -99,6 +99,14 @@
   [node]
   (sort (keys (:rows @(:state node)))))
 
+(defn row-roots
+  "The root nodes of the rows a virtual list, data grid or tree table has
+  mounted, in mounted-rows order. Their subtrees hang off these roots, not
+  off the list's children. Reading them mounts nothing."
+  [node]
+  (let [rows (:rows @(:state node))]
+    (mapv #(:root (get rows %)) (sort (keys rows)))))
+
 (defn- row-container [compile]
   {:kind :container :scope? id-scope? :dispose unmount-rows! :compile compile})
 

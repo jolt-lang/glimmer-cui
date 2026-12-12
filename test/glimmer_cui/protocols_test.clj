@@ -48,6 +48,28 @@
           (n/dispose! root)
           (is (empty? (pr/mounted-rows root))))))))
 
+(deftest row-roots-reach-the-mounted-rows-without-mounting-any
+  (let [vl (atom nil)
+        app (fn [] [:column {:pad 20}
+                    [:virtual-list {:count 100 :row-height 32 :height 240 :ref #(reset! vl %)
+                                    :row (fn [i] [:row {:height 32} [:button {:label (str "Row " i)}]])}]])]
+    (with-session [s [app]]
+      (h/step! s 3)
+      (let [keys (pr/mounted-rows @vl)
+            roots (pr/row-roots @vl)]
+        (is (= (count keys) (count roots)) "one root per mounted row, in key order")
+        (is (every? some? roots))
+        (testing "a row's subtree is reachable from its root"
+          (is (some #{"Row 0"}
+                    (map #(:label @(:props %))
+                         (tree-seq (comp seq deref :children) (comp deref :children) (first roots))))))
+        (testing "reading roots mounts nothing"
+          (is (= keys (pr/mounted-rows @vl)))))
+      (testing "a disposed list has no row roots"
+        (let [root @vl]
+          (n/dispose! root)
+          (is (empty? (pr/row-roots root))))))))
+
 (deftest data-grid-rows-cells-selection-and-edits
   (let [people (r/atom (vec (for [i (range 500)] {:name (str "Person " i) :email (str "p" i "@x.org")})))
         sel (atom (vec (repeat 500 false)))

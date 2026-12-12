@@ -40,3 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   including a settings screen and a dashboard whose ticker thread exercises the
   wake, and benchmarks against cui-jolt's direct mode and a C floor.
 - CI that builds libcui and runs the headless suite.
+- `glimmer-cui.protocols/row-roots`: the root nodes of the rows a virtual
+  list, data grid or tree table has mounted, in `mounted-rows` order. Code that
+  walks the node tree can reach what the rows draw, and reading them mounts
+  nothing.
