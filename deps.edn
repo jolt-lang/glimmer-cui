@@ -6,7 +6,7 @@
  ;; cui-jolt is the CUI binding, whose marshalling tables (cui.spec, cui.impl)
  ;; this backend reuses to encode option structs once per prop change.
  :deps {jolt-lang/glimmer    {:git/url "https://github.com/jolt-lang/glimmer"
-                              :git/tag "v0.2.2" :git/sha "3fd4035693da0547d44780f719c998671e44a7bf"}
+                              :git/tag "v0.2.3" :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}
         jlt-commons/cui-jolt {:git/url "https://github.com/jlt-commons/cui-jolt"
                               :git/sha "a981b6cd3e99d1866497306b5afa5e70a640d46c"}}
 
