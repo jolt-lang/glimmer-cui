@@ -8,10 +8,10 @@
  :deps {jolt-lang/glimmer    {:git/url "https://github.com/jolt-lang/glimmer"
                               :git/tag "v0.2.3" :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}
         jlt-commons/cui-jolt {:git/url "https://github.com/jlt-commons/cui-jolt"
-                              :git/sha "a981b6cd3e99d1866497306b5afa5e70a640d46c"}}
+                              :git/sha "7571645d44a7424b88f9ca28412159cd2898caeb"}}
 
- ;; libcui built from CUI a8f71c0 (the commit cui-jolt's bindings were
- ;; generated from) plus patches/cui-app-wake.patch, which adds cui_app_wake.
+ ;; libcui built from CUI bb7793b, the commit cui-jolt's bindings were
+ ;; generated from. CUI has cui_app_wake since edaf49c, so it needs no patch.
  :jolt/native [{:name "cui"
                 :linux  ["native/libcui.so"]
                 :darwin ["native/libcui.dylib"]
@@ -26,13 +26,12 @@
  {:requires ([babashka.fs :as fs])
   :init (do (def mac? (re-find (re-pattern "(?i)mac") (System/getProperty "os.name")))
             (def lib-file (if mac? "libcui.dylib" "libcui.so"))
-            (def cui-commit "a8f71c0"))
-  native {:doc "Clone CUI at the pinned commit, apply the wake patch, build native/libcui"
+            (def cui-commit "bb7793b8035b343f7085a1272bfbd95d74b7acf9"))
+  native {:doc "Clone CUI at the pinned commit and build native/libcui"
           :task (when-not (fs/exists? (str "native/" lib-file))
                   (when-not (fs/exists? "native/CUI")
                     (shell "git" "clone" "https://github.com/yappologistic/CUI.git" "native/CUI")
-                    (shell {:dir "native/CUI"} "git" "checkout" cui-commit)
-                    (shell {:dir "native/CUI"} "git" "apply" "../../patches/cui-app-wake.patch"))
+                    (shell {:dir "native/CUI"} "git" "checkout" cui-commit))
                   (shell "cmake" "-S" "native/CUI" "-B" "native/build" "-DCMAKE_BUILD_TYPE=Release"
                          "-DCUI_BUILD_SHARED=ON" "-DCUI_BUILD_EXAMPLES=OFF" "-DCUI_BUILD_TESTS=OFF")
                   (shell "cmake" "--build" "native/build" "--config" "Release" "--parallel")

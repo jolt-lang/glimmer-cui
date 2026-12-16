@@ -110,6 +110,12 @@
     :args [[:str :id] [:raw :lines] [:vec :line-commit [:scalar :int]] [:vec :commits [:struct :cui_blame_commit]] [:opts :cui_blame_opts]]
     :cells []
     :ret [:struct :cui_blame_result]}
+   :board-link
+   {:c "bool cui_board_link_ex(cui_ctx * ui, int link_id, int from_item, int to_item, const cui_board_link_opts * opts)"
+    :fn raw/cui_board_link_ex
+    :args [[:val :link-id [:scalar :int]] [:val :from-item [:scalar :int]] [:val :to-item [:scalar :int]] [:opts :cui_board_link_opts]]
+    :cells []
+    :ret [:bool]}
    :breadcrumb
    {:c "int cui_breadcrumb(cui_ctx * ui, const char * const * items, int count)"
     :fn raw/cui_breadcrumb
@@ -140,6 +146,12 @@
     :args [[:str :id] [:vec :candles [:struct :cui_candle]] [:opts :cui_candlestick_opts]]
     :cells []
     :ret [:plain]}
+   :canvas
+   {:c "cui_canvas_result cui_canvas_ex(cui_ctx * ui, const char * id, cui_size width, cui_size height, cui_paint_fn paint, const void * user, size_t user_size, const cui_canvas_opts * opts)"
+    :fn raw/cui_canvas_ex
+    :args [[:str :id] [:val :width [:struct :cui_size]] [:val :height [:struct :cui_size]] [:raw :paint] [:raw :user] [:val :user-size [:scalar :size_t]] [:opts :cui_canvas_opts]]
+    :cells []
+    :ret [:struct :cui_canvas_result]}
    :canvas-controls
    {:c "int cui_canvas_controls_ex(cui_ctx * ui, const char * id, cui_node_view * view, const cui_canvas_controls_opts * opts)"
     :fn raw/cui_canvas_controls_ex
@@ -1232,6 +1244,12 @@
     :args [[:str :text]]
     :cells []
     :ret nil}
+   :table-group-row
+   {:c "bool cui_table_group_row_ex(cui_ctx * ui, bool * open, const cui_table_group_row_opts * opts)"
+    :fn raw/cui_table_group_row_ex
+    :args [[:cell :open [:bool]] [:opts :cui_table_group_row_opts]]
+    :cells [{:prop :open :kind [:bool]}]
+    :ret [:bool]}
    :table-row
    {:c "bool cui_table_row(cui_ctx * ui, bool selected)"
     :fn raw/cui_table_row
@@ -1513,6 +1531,22 @@
     :args [[:str :title] [:cell :open [:bool]]]
     :cells [{:prop :open :kind [:bool]}]
     :ret [:bool]}
+   :board-item
+   {:c "bool cui_board_item_begin_ex(cui_ctx * ui, int item_id, cui_rect * rect, const cui_board_item_opts * opts)"
+    :begin raw/cui_board_item_begin_ex
+    :end raw/cui_board_item_end
+    :conditional true
+    :args [[:val :item-id [:scalar :int]] [:cell :rect [:struct :cui_rect]] [:opts :cui_board_item_opts]]
+    :cells [{:prop :rect :kind [:struct :cui_rect]}]
+    :ret [:bool]}
+   :board-menu
+   {:c "bool cui_board_menu_begin(cui_ctx * ui, const char * id, cui_board_target * target)"
+    :begin raw/cui_board_menu_begin
+    :end raw/cui_board_menu_end
+    :conditional true
+    :args [[:str :id] [:cell :target [:struct :cui_board_target]]]
+    :cells [{:prop :target :kind [:struct :cui_board_target]}]
+    :ret [:bool]}
    :box
    {:c "cui_id cui_box_begin(cui_ctx * ui, const cui_box * opts)"
     :begin raw/cui_box_begin
@@ -1551,6 +1585,14 @@
     :end raw/cui_carousel_slide_end
     :conditional false
     :args []
+    :cells []
+    :ret nil}
+   :click-on-press-scope
+   {:c "void cui_push_click_on_press(cui_ctx * ui, bool enabled)"
+    :begin raw/cui_push_click_on_press
+    :end raw/cui_pop_click_on_press
+    :conditional false
+    :args [[:val :enabled [:bool]]]
     :cells []
     :ret nil}
    :column
@@ -1625,6 +1667,14 @@
     :args [[:str :title] [:cell :open [:bool]] [:opts :cui_expandable_card_opts]]
     :cells [{:prop :open :kind [:bool]}]
     :ret [:bool]}
+   :focus-scope
+   {:c "void cui_push_focus_scope(cui_ctx * ui, cui_id id, bool active)"
+    :begin raw/cui_push_focus_scope
+    :end raw/cui_pop_focus_scope
+    :conditional false
+    :args [[:val :id [:scalar :uint32]] [:val :active [:bool]]]
+    :cells []
+    :ret nil}
    :hover-card
    {:c "bool cui_hover_card_begin(cui_ctx * ui, const char * id, const cui_hover_card_opts * opts)"
     :begin raw/cui_hover_card_begin
@@ -1761,6 +1811,14 @@
     :args [[:str :id] [:vec :columns [:struct :cui_table_column]] [:opts :cui_table_opts]]
     :cells []
     :ret [:bool]}
+   :title-bar
+   {:c "void cui_title_bar_begin(cui_ctx * ui, const char * id, const cui_title_bar_opts * opts)"
+    :begin raw/cui_title_bar_begin
+    :end raw/cui_title_bar_end
+    :conditional false
+    :args [[:str :id] [:opts :cui_title_bar_opts]]
+    :cells []
+    :ret nil}
    :toolbar
    {:c "void cui_toolbar_begin(cui_ctx * ui, const char * id, const cui_toolbar_opts * opts)"
     :begin raw/cui_toolbar_begin
@@ -1784,6 +1842,14 @@
     :conditional true
     :args [[:str :label] [:cell :open [:bool]] [:opts :cui_tree_opts]]
     :cells [{:prop :open :kind [:bool]}]
+    :ret [:bool]}
+   :tree-table-menu
+   {:c "bool cui_tree_table_menu_begin(cui_ctx * ui, const char * id, int * node)"
+    :begin raw/cui_tree_table_menu_begin
+    :end raw/cui_tree_table_menu_end
+    :conditional true
+    :args [[:str :id] [:cell :node [:scalar :int]]]
+    :cells [{:prop :node :kind [:scalar :int]}]
     :ret [:bool]}
    :user-menu
    {:c "bool cui_user_menu_begin(cui_ctx * ui, const char * name, const cui_user_menu_opts * opts)"

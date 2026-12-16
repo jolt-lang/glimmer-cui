@@ -33,9 +33,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   items, card stacks and the node editor report their end results and queries
   as events.
 - Escape hatches: `with-ui`, `:cui/immediate` and `:ref`.
-- `patches/cui-app-wake.patch`, which adds `cui_app_wake(app)` to CUI so a
-  `swap!` from an nREPL eval or a worker thread wakes a window loop that is
-  waiting for input. It has run on Linux and macOS.
+- A `swap!` from an nREPL eval or a worker thread wakes a window loop that is
+  waiting for input, through CUI's `cui_app_wake`.
+- The tags CUI bb7793b adds: `:canvas`, `:title-bar`, `:table-group-row`,
+  `:board-item`, `:board-link`, `:board-menu` and `:tree-table-menu`, and the
+  `:focus-scope` and `:click-on-press-scope` containers. Its new `:plain`
+  options reach the tags that have them.
 - A headless test harness with drag and scroll helpers, a set of examples
   including a settings screen and a dashboard whose ticker thread exercises the
   wake, and benchmarks against cui-jolt's direct mode and a C floor.

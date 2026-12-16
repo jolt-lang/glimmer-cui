@@ -26,8 +26,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: native/libcui.so
-          key: libcui-${{ runner.os }}-a8f71c0-${{ hashFiles('patches/cui-app-wake.patch') }}
-      - name: Build libcui (CUI a8f71c0 + wake patch)
+          # deps.edn holds the CUI pin; a new pin or patch builds a new libcui
+          key: libcui-${{ runner.os }}-${{ hashFiles('deps.edn', 'patches/**') }}
+      - name: Build libcui (CUI at the deps.edn pin)
         run: JOLT_PWD="$PWD" jolt native
       - name: Test
         run: JOLT_PWD="$PWD" jolt -M:test

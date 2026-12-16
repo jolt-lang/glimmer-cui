@@ -184,30 +184,18 @@ data, as in CUI.
   node)` then gives its rectangle from the latest frame. Only nodes with a
   `:ref` pay for recording one.
 
-## Threading and the wake patch
+## Threading and the wake
 
 While the window loop runs, glimmer schedules re-renders onto it instead of
 rendering inline. A `swap!` from an nREPL eval or a worker thread queues its
 re-render for the next frame. If the loop is asleep waiting for input,
-`cui_app_wake` wakes it. CUI had no cross-thread wake, so this repo carries
-`patches/cui-app-wake.patch`. It adds `cui_app_wake(app)` with an
-implementation per platform:
-
-- X11: a self-pipe the wait selects on
-- Win32: `PostMessage`
-- Cocoa: an application-defined event
-- GLFW: `glfwPostEmptyEvent`
-- SDL2: `SDL_PushEvent`
-
-It's a candidate to send upstream. The X11 and Cocoa paths have been built and
-run with the window loop: the dashboard example's ticker thread wakes an
-idle loop on Linux and macOS. The Win32, GLFW and SDL2 paths have not been
-built yet.
+`cui_app_wake` wakes it. CUI has had that call since `edaf49c` (its issue
+#197). The dashboard example's ticker thread wakes an idle loop that way.
 
 ## Running
 
 ```sh
-jolt native     # clone CUI a8f71c0, apply the wake patch, build native/libcui
+jolt native     # clone CUI bb7793b and build native/libcui
 jolt test       # headless suite: bare context, synthetic input, no display
 jolt bench      # glimmer-cui vs cui-jolt direct mode, per frame
 jolt floor      # the same UI from C
@@ -218,7 +206,7 @@ jolt -M:examples -m glimmer-cui.settings   # needs a display
 jolt -M:examples -m glimmer-cui.dashboard  # needs a display; a thread ticks the chart
 ```
 
-`a8f71c0` is the CUI commit cui-jolt's bindings were generated from.
+`bb7793b` is the CUI commit cui-jolt's bindings were generated from.
 
 ### Testing without a display
 
